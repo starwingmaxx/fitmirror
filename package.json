@@ -1,0 +1,10 @@
+{
+  "name": "fitmirror",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.js",
+    "smoke": "node scripts/smoke-local.mjs"
+  }
+}

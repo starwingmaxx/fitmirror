@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAFAF9">
+  <title>FitMirror | Virtual Fitting Room</title>
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mirror-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="m9 11 4-4m-2 9 4-4"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="upload-icon" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="compare-icon" viewBox="0 0 24 24"><path d="M12 3v18M9 7H4v10h5m6-10h5v10h-5"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top"><svg aria-hidden="true"><use href="#mirror-icon"/></svg>FitMirror</a>
+      <nav aria-label="Main navigation"><a href="#studio">Fitting Room</a><a href="#lookbook">Lookbook</a></nav>
+      <p id="credits" class="credits" role="status">Checking credits…</p>
+    </div>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">The virtual fitting room</p>
+        <h1 id="hero-title">Find your<br><em>next look.</em></h1>
+        <p>Choose a model and a piece from the rack, or bring your own. See the fit, compare looks, and keep your favorites.</p>
+        <a class="button primary" href="#studio">Enter the fitting room <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+      </div>
+      <figure class="hero-image">
+        <img src="/assets/model-woman.jpg" alt="Full-length studio portrait of an AI-generated adult model" fetchpriority="high">
+        <figcaption>AI-generated model</figcaption>
+      </figure>
+    </section>
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="section-heading"><h2 id="studio-title">Fitting Room</h2><p>Pick a model and a garment to create your look.</p></div>
+      <form id="fitting-form">
+        <div class="studio-grid">
+          <fieldset class="panel">
+            <legend>Choose a model</legend>
+            <div id="models" class="choices"></div>
+            <label class="file-label" for="person-file"><svg aria-hidden="true"><use href="#upload-icon"/></svg> Upload a model photo</label>
+            <input id="person-file" class="input" type="file" accept="image/jpeg,image/png" aria-describedby="person-hint person-error">
+            <small id="person-hint">JPEG or PNG, up to 4 MB.</small>
+            <p id="person-error" class="error" role="alert" hidden></p>
+          </fieldset>
+          <fieldset class="panel">
+            <legend>Choose a garment</legend>
+            <div id="garments" class="choices"></div>
+            <label class="file-label" for="garment-file"><svg aria-hidden="true"><use href="#upload-icon"/></svg> Upload a garment image</label>
+            <input id="garment-file" class="input" type="file" accept="image/jpeg,image/png" aria-describedby="garment-hint garment-error">
+            <small id="garment-hint">JPEG or PNG, up to 4 MB.</small>
+            <p id="garment-error" class="error" role="alert" hidden></p>
+            <label id="title-field" hidden>Garment title<input id="garment-title" class="input" maxlength="120"></label>
+          </fieldset>
+        </div>
+        <div class="action-bar">
+          <label class="consent"><input id="consent" type="checkbox" required> <span>I confirm the model is 18 or older and I have consent to use the photo for this try-on.</span></label>
+          <button id="submit" class="button primary" type="submit" disabled>Try it on <svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+        </div>
+        <p id="feedback" role="status"></p>
+      </form>
+      <figure id="result" class="result panel" hidden>
+        <div class="result-heading">
+          <div><h3 id="result-title" tabindex="-1"></h3><p>AI-generated try-on</p></div>
+          <button id="download-result" class="button secondary" type="button">Download look</button>
+        </div>
+        <div id="comparison" class="comparison">
+          <img id="before" alt="Model before the try-on">
+          <img id="after" alt="AI-generated try-on result">
+          <span class="before-label" aria-hidden="true">Before</span><span class="after-label" aria-hidden="true">After</span>
+          <span class="divider" aria-hidden="true"></span>
+        </div>
+        <label for="slider">Before and after</label>
+        <input id="slider" type="range" min="0" max="100" value="50">
+        <small>Move the slider to reveal the original model or the try-on.</small>
+      </figure>
+    </section>
+    <section id="lookbook" aria-labelledby="lookbook-title">
+      <div class="section-heading"><h2 id="lookbook-title">Lookbook</h2><p>Save and compare the looks you create in this browser.</p></div>
+      <p id="empty-looks">Your looks will appear here after your first try-on.</p>
+      <div id="looks"></div>
+      <button id="compare" class="button secondary" type="button" hidden disabled><svg aria-hidden="true"><use href="#compare-icon"/></svg> Compare selected looks</button>
+      <div id="compare-view" hidden>
+        <h3 id="compare-title" tabindex="-1">Compare looks</h3>
+        <div id="compare-grid"></div>
+      </div>
+      <p id="look-feedback" role="status"></p>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="wordmark" href="#top">FitMirror</a><span>Try-On Commerce</span></div></footer>
+</body>
+</html>
