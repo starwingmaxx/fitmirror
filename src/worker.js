@@ -79,14 +79,18 @@ async function createTryon(request, call, asset) {
     body.set("file", file, file.name);
     const { id } = await call("/images", { method: "POST", body });
     if (typeof id !== "string" || !id) throw new RequestError("INVALID_UPLOAD_RESPONSE", 502);
-    return { imageId: id };
+    return id;
   }
-  const personImage = await upload(person);
-  const garmentImage = await upload(garment);
+  const personImageId = await upload(person);
+  const garmentImageId = await upload(garment);
+  // Live REST contract (verified 2026-12-07 by direct calls): POST /tryons
+  // requires a flat body plus an Idempotency-Key header; the docs' nested
+  // SDK-style body ({person:{imageId}}) is rejected with
+  // MISSING_IDEMPOTENCY_KEY / validation errors.
   const result = await call("/tryons", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ person: personImage, garment: garmentImage, title: title.trim(), consent: true }),
+    headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+    body: JSON.stringify({ personImageId, garmentImageId, title: title.trim(), consent: true }),
   });
   if (typeof result.id !== "string" || !result.id) throw new RequestError("INVALID_TRYON_RESPONSE", 502);
   return json({ id: result.id }, 202);

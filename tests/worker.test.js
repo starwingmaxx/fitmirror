@@ -31,8 +31,10 @@ test("try-on uploads both images, submits title, and polls 202 to success", asyn
     }
     if (path.endsWith("/tryons")) {
       assert.equal(options.method, "POST");
+      assert.equal(typeof options.headers["Idempotency-Key"], "string");
+      assert.ok(options.headers["Idempotency-Key"].length >= 8);
       assert.deepEqual(JSON.parse(options.body), {
-        person: { imageId: "image-1" }, garment: { imageId: "image-2" }, title: "Denim jacket", consent: true,
+        personImageId: "image-1", garmentImageId: "image-2", title: "Denim jacket", consent: true,
       });
       return fixture({ id: "try-1", status: "pending" }, 202);
     }
