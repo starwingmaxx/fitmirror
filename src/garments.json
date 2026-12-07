@@ -1,4 +1,1 @@
-[
-  { "id": "denim-jacket", "title": "Denim jacket", "image": "/assets/garment-denim-jacket.jpg" },
-  { "id": "floral-dress", "title": "Floral dress", "image": "/assets/garment-floral-dress.jpg" }
-]
+[{"id":"denim-jacket","image":"/assets/garment-denim-jacket.jpg","title":"Denim jacket"},{"id":"floral-dress","image":"/assets/garment-floral-dress.jpg","title":"Floral dress"},{"id":"camel-coat","image":"/assets/garment-camel-coat.jpg","title":"Camel wool wrap coat"},{"id":"knit-sweater","image":"/assets/garment-knit-sweater.jpg","title":"Cream chunky knit sweater"}]
